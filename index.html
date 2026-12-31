@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Plan a day and spot overlapping appointments.">
+<title>Slotmap — daily planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div><h1>Slotmap</h1><p>One day, a clear view of every appointment.</p></div><span class="local" id="storage">Stored in this browser</span></header>
+<main>
+<section class="panel add"><h2>Add an appointment</h2>
+<form id="form"><label>Title<input required maxlength="80" id="title" placeholder="e.g. Lab session" autocomplete="off"></label>
+<div class="times"><label>Start<input type="time" id="start" value="09:00" required></label><label>End<input type="time" id="end" value="10:00" required></label></div>
+<button type="submit">Add appointment</button><p id="error" role="alert"></p></form>
+</section>
+<section class="panel overview"><div class="section-head"><h2>Schedule</h2><span id="summary" aria-live="polite"></span></div>
+<div class="scroll"><div id="timeline" aria-label="Timeline of scheduled appointments"></div></div>
+<p class="key"><span></span> Overlapping appointments</p>
+<div id="items" aria-label="Appointments"></div>
+</section>
+</main>
+<footer>Times are local and use a single calendar day. Nothing is sent to a server.</footer>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
